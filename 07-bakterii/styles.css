@@ -306,23 +306,29 @@ kbd{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .confetti{position:fixed;inset:0;z-index:120;pointer-events:none;width:100%;height:100%}
 
-/* Чуть крупнее для мультиборда */
-body{font-size:17px;line-height:1.55}
-.lead{font-size:clamp(15px,1.15vw,18px)}
-.station-head p{font-size:13.5px}
-.option{font-size:14.5px}
-.quiz-card .option{font-size:clamp(14px,1.1vw,16.5px)}
-.explain{font-size:13.5px}
-.chip,.zone{font-size:13px}
-.caption{font-size:13px}
-.note-row b{font-size:13.5px}
-.note-row small,.gallery-card small,.route-card small{font-size:11.5px}
-.gallery-card b{font-size:13px}
-.nav button{font-size:13.5px}
-.mini-label,.card-head{font-size:11px}
-.hint,.kbd-hint{font-size:11.5px}
-.feedback{font-size:14.5px}
-.fact p{font-size:12.5px}
+/* Крупнее для мультиборда */
+body{font-size:18px;line-height:1.55}
+.btn{font-size:15px}
+.btn-lg{font-size:16.5px}
+.btn-sm{font-size:14px}
+.lead{font-size:clamp(16px,1.2vw,19px)}
+.station-head p{font-size:14.5px}
+.option{font-size:15.5px}
+.quiz-card .option{font-size:clamp(15px,1.2vw,18px)}
+.explain{font-size:14.5px}
+.chip,.zone{font-size:14px}
+.caption{font-size:14px}
+.note-row b{font-size:14.5px}
+.note-row small,.gallery-card small,.route-card small{font-size:12.5px}
+.gallery-card b{font-size:14px}
+.nav button{font-size:14.5px}
+.mini-label,.card-head{font-size:12px}
+.hint,.kbd-hint{font-size:12.5px}
+.feedback{font-size:15.5px}
+.fact p{font-size:13.5px}
+.quiz-top{font-size:14px}
+.q-photo{height:clamp(150px,22vh,260px);display:flex;align-items:center;justify-content:center;background:#f7f9fe}
+.q-photo img{width:100%;height:100%;object-fit:contain;display:block}
 
 /* ---------- адаптив ---------- */
 @media (max-width:1100px){
