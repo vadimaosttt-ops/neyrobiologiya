@@ -107,6 +107,14 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  function shuffle(items) {
+    const arr = items.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
 
   const state = {
     view: "home",
@@ -518,7 +526,8 @@
       ph.hidden = true;
       ph.style.removeProperty("--qphoto");
     }
-    $("#qOptions").innerHTML = q.options.map((opt, i) =>
+    state.quiz.options = shuffle(q.options);
+    $("#qOptions").innerHTML = state.quiz.options.map((opt, i) =>
       `<button class="option" type="button" data-option="${i}"><span class="option-letter">${i + 1}</span><span>${esc(opt)}</span></button>`
     ).join("");
     $$("#qOptions .option").forEach((btn) => btn.addEventListener("click", () => answerQuiz(Number(btn.dataset.option))));
@@ -531,13 +540,13 @@
   function answerQuiz(index) {
     if (state.quiz.answered) return;
     const q = QUESTIONS[state.quiz.index];
-    const chosen = q.options[index];
+    const chosen = state.quiz.options[index];
     if (chosen == null) return;
     state.quiz.answered = true;
     const ok = chosen === q.correct;
     if (ok) state.quiz.score++;
     $$("#qOptions .option").forEach((btn, i) => {
-      const v = q.options[i];
+      const v = state.quiz.options[i];
       btn.disabled = true;
       btn.classList.toggle("correct", v === q.correct);
       btn.classList.toggle("wrong", v !== q.correct && v === chosen);
