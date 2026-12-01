@@ -327,8 +327,10 @@ body{font-size:18px;line-height:1.55}
 .feedback{font-size:15.5px}
 .fact p{font-size:13.5px}
 .quiz-top{font-size:14px}
-.q-photo{height:auto;max-height:min(42vh,380px);display:flex;align-items:center;justify-content:center;background:#f7f9fe;padding:0}
-.q-photo img{width:auto;height:auto;max-width:100%;max-height:min(42vh,380px);object-fit:contain;display:block;margin:0 auto}
+.q-photo{position:relative;isolation:isolate;height:auto;max-height:min(42vh,380px);display:flex;align-items:center;justify-content:center;background:#eef2f8;padding:0}
+.q-photo::before{content:"";position:absolute;inset:-24px;z-index:0;background-image:var(--qphoto);background-size:cover;background-position:center;filter:blur(24px) saturate(.65);opacity:.38;transform:scale(1.08)}
+.q-photo::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(247,249,254,.55),rgba(247,249,254,.72))}
+.q-photo img{position:relative;z-index:1;width:auto;height:auto;max-width:100%;max-height:min(42vh,380px);object-fit:contain;display:block;margin:0 auto}
 
 /* ---------- адаптив ---------- */
 @media (max-width:1100px){

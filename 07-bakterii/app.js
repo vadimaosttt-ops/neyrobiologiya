@@ -508,9 +508,13 @@
     const ph = $("#qPhoto");
     if (q.photo) {
       ph.hidden = false;
+      ph.style.setProperty("--qphoto", `url("assets/${q.photo}")`);
       $("#qPhotoImg").src = "assets/" + q.photo;
       $("#qPhotoImg").alt = q.q;
-    } else ph.hidden = true;
+    } else {
+      ph.hidden = true;
+      ph.style.removeProperty("--qphoto");
+    }
     $("#qOptions").innerHTML = q.options.map((opt, i) =>
       `<button class="option" type="button" data-option="${i}"><span class="option-letter">${i + 1}</span><span>${esc(opt)}</span></button>`
     ).join("");
