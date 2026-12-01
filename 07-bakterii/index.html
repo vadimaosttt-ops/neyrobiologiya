@@ -150,7 +150,6 @@
           <aside class="card side-card">
             <div class="side-head"><span class="mini-label">Подписи</span><span class="count" id="buildCount">0 / 6</span></div>
             <div class="chip-list" id="buildTray"></div>
-            <div class="hint"><span><i></i>перетащи на схему</span><span><i class="amber"></i>или нажми по очереди</span></div>
             <div class="fact"><span>Факт</span><p>В 1 г плодородной почвы — до <b>20 млрд</b> бактерий, в капле воды — до <b>50 млн</b>.</p></div>
           </aside>
         </div>
@@ -177,7 +176,7 @@
             <h3 id="formQuestion">Какая форма у этой бактерии?</h3>
             <div class="options compact" id="formOptions"></div>
             <div class="explain" id="formExplain" hidden></div>
-            <div class="actions end"><span class="kbd-hint">Выбери один вариант</span><button class="btn btn-primary" id="formNext" type="button" disabled>Дальше</button></div>
+            <div class="actions end"><button class="btn btn-primary" id="formNext" type="button" disabled>Дальше</button></div>
           </div>
           <div class="card form-notes">
             <h3>Памятка</h3>
@@ -236,7 +235,6 @@
           <div class="options" id="qOptions"></div>
           <div class="explain" id="qExplain" hidden></div>
           <div class="actions end">
-            <span class="kbd-hint">Клавиши <kbd>1</kbd>–<kbd>4</kbd> — ответ, <kbd>Enter</kbd> — дальше</span>
             <button class="btn btn-primary" id="qNext" type="button" disabled>Дальше
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
