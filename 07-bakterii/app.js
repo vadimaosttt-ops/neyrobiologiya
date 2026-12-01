@@ -339,6 +339,7 @@
     renderGallery();
     if (state.form.done) {
       $("#formImg").src = "assets/agar.jpg";
+      $(".form-photo").style.setProperty("--qphoto", 'url("assets/agar.jpg")');
       $("#formBadge").textContent = "✓";
       $("#formQuestion").textContent = "Все формы определены";
       $("#formOptions").innerHTML = "";
@@ -352,7 +353,9 @@
     }
     const i = state.form.index;
     const f = FORMS[i];
-    $("#formImg").src = "assets/" + f.img;
+    const formSrc = "assets/" + f.img;
+    $("#formImg").src = formSrc;
+    $(".form-photo").style.setProperty("--qphoto", `url("${formSrc}")`);
     $("#formImg").alt = "Изображение бактерии: " + f.answer;
     $("#formBadge").textContent = "?";
     $("#formQuestion").textContent = `Какая форма у бактерии № ${i + 1}?`;
