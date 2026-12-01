@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Изогнутая палочковидная бактерия">
+  <rect width="320" height="200" rx="18" fill="#eaf3ff"/>
+  <path d="M62 150 C92 48 196 38 252 112" fill="none" stroke="#0b3d91" stroke-width="42" stroke-linecap="round"/>
+  <path d="M62 150 C92 48 196 38 252 112" fill="none" stroke="#2f6bff" stroke-width="34" stroke-linecap="round"/>
+  <circle cx="252" cy="112" r="7" fill="#00a5a5"/>
+</svg>

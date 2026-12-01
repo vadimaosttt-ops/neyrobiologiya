@@ -82,7 +82,7 @@
         <div class="route-head"><span class="mini-label">Маршрут</span><h2>Четыре станции и финал</h2></div>
         <div class="route-grid">
           <button class="route-card" type="button" data-start="build"><img src="assets/ecoli.jpg" alt=""><span><i>01 · станция</i><b>Строение</b><small>Собери клетку из шести подписей</small></span></button>
-          <button class="route-card" type="button" data-start="forms"><img src="assets/cocci.jpg" alt=""><span><i>02 · станция</i><b>Формы</b><small>Кокки, бациллы, спириллы, вибрионы</small></span></button>
+          <button class="route-card" type="button" data-start="forms"><img src="assets/cocci-chain.svg" alt=""><span><i>02 · станция</i><b>Формы</b><small>Шаровидные, палочковидные, спираль</small></span></button>
           <button class="route-card" type="button" data-start="role"><img src="assets/yogurt.jpg" alt=""><span><i>03 · станция</i><b>Роль</b><small>Санитары, помощники, вредители</small></span></button>
           <button class="route-card" type="button" data-start="quiz"><img src="assets/agar.jpg" alt=""><span><i>04 · финал</i><b>Викторина</b><small>9 вопросов по всему параграфу</small></span></button>
         </div>
@@ -118,7 +118,6 @@
                   <path data-lead="wall" d="M300 141 L180 180"/>
                   <path data-lead="membrane" d="M300 154 L180 290"/>
                   <path data-lead="cytoplasm" d="M570 205 L720 90"/>
-                  <path data-lead="chromosome" d="M470 235 L720 210"/>
                   <path data-lead="flagellum" d="M770 230 L720 340"/>
                 </g>
                 <g class="flagellum-art" data-part="flagellum">
@@ -134,8 +133,13 @@
                   <path d="M330 230 C355 195 385 265 415 225 S475 270 505 228 S560 262 585 230" fill="none" stroke="#f5a524" stroke-width="6" stroke-linecap="round" data-part="chromosome"/>
                   <ellipse cx="430" cy="230" rx="205" ry="82" fill="transparent" data-part="cytoplasm"/>
                 </g>
+                <g style="fill:none;stroke:#f5a524;stroke-width:2.6;stroke-dasharray:5 5">
+                  <path data-lead="chromosome" d="M505 228 L735 210"/>
+                </g>
+                <rect x="735" y="183" width="110" height="54" rx="12" fill="rgba(255,255,255,.92)" stroke="#f5a524" stroke-width="1.8" stroke-dasharray="5 5"/>
+                <text x="790" y="216" text-anchor="middle" font-size="22" font-family="Arial" fill="#f5a524">+</text>
                 <circle cx="300" cy="125" r="4" fill="#00a5a5"/><circle cx="300" cy="141" r="4" fill="#2f6bff"/><circle cx="300" cy="154" r="4" fill="#2f6bff"/>
-                <circle cx="570" cy="205" r="4" fill="#f5a524"/><circle cx="470" cy="235" r="4" fill="#f5a524"/><circle cx="770" cy="230" r="4" fill="#2f6bff"/>
+                <circle cx="570" cy="205" r="4" fill="#f5a524"/><circle cx="505" cy="228" r="5" fill="#f5a524"/><circle cx="770" cy="230" r="4" fill="#2f6bff"/>
               </svg>
               <div class="zones" id="zones"></div>
             </div>
@@ -161,7 +165,7 @@
           <div>
             <div class="badge"><span>02</span>Станция · Формы</div>
             <h2>Кто здесь живёт?</h2>
-            <p>«Бактерия» по-гречески — «палочка», но формы бывают разными. Рассмотри четыре реальные микрофотографии и определи форму.</p>
+            <p>«Бактерия» по-гречески — «палочка», но формы бывают разными. Рассмотри четыре наглядных изображения и определи форму.</p>
           </div>
           <div class="score-box"><span>Определено</span><b id="formScore">0 / 4</b></div>
         </div>
@@ -169,7 +173,7 @@
         <div class="form-lab">
           <div class="card form-card">
             <div class="form-head"><span class="mini-label"><i></i>Определи форму</span><span class="count" id="formRound">1 / 4</span></div>
-            <figure class="form-photo"><img id="formImg" src="assets/cocci.jpg" alt="Микрофотография бактерии"><span id="formBadge">?</span></figure>
+            <figure class="form-photo"><img id="formImg" src="assets/cocci-chain.svg" alt="Изображение бактерии"><span id="formBadge">?</span></figure>
             <h3 id="formQuestion">Какая форма у этой бактерии?</h3>
             <div class="options compact" id="formOptions"></div>
             <div class="explain" id="formExplain" hidden></div>
@@ -177,10 +181,10 @@
           </div>
           <div class="card form-notes">
             <h3>Памятка</h3>
-            <div class="note-row"><img src="assets/cocci.jpg" alt=""><span><b>Кокки</b><small>шарики</small></span></div>
-            <div class="note-row"><img src="assets/bacilli.jpg" alt=""><span><b>Бациллы</b><small>палочки</small></span></div>
-            <div class="note-row"><img src="assets/spirilla.jpg" alt=""><span><b>Спириллы</b><small>спирали</small></span></div>
-            <div class="note-row"><img src="assets/vibrio.jpg" alt=""><span><b>Вибрионы</b><small>изогнутые палочки</small></span></div>
+            <div class="note-row"><img src="assets/cocci-chain.svg" alt=""><span><b>Шаровидные</b><small>шарики: цепочкой или гроздью</small></span></div>
+            <div class="note-row"><img src="assets/ecoli.jpg" alt=""><span><b>Прямые палочковидные</b><small>прямые палочки</small></span></div>
+            <div class="note-row"><img src="assets/curved-rod.svg" alt=""><span><b>Изогнутые палочковидные</b><small>дуга или запятая</small></span></div>
+            <div class="note-row"><img src="assets/spirilla.svg" alt=""><span><b>Закрученные в спираль</b><small>спиральные палочки</small></span></div>
             <p class="note-tip">Некоторые бактерии передвигаются с помощью жгутиков.</p>
           </div>
         </div>

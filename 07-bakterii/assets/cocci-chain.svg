@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Шаровидные бактерии цепочкой">
+  <rect width="320" height="200" rx="18" fill="#eaf3ff"/>
+  <g fill="#2f6bff" stroke="#0b3d91" stroke-width="3">
+    <circle cx="58" cy="100" r="29"/>
+    <circle cx="116" cy="100" r="30"/>
+    <circle cx="176" cy="100" r="30"/>
+    <circle cx="234" cy="100" r="29"/>
+    <circle cx="282" cy="100" r="24"/>
+  </g>
+  <g fill="#00a5a5" opacity=".85">
+    <circle cx="58" cy="100" r="6"/>
+    <circle cx="116" cy="100" r="6"/>
+    <circle cx="176" cy="100" r="6"/>
+    <circle cx="234" cy="100" r="6"/>
+    <circle cx="282" cy="100" r="5"/>
+  </g>
+</svg>
