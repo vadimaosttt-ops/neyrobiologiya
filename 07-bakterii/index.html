@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261201-8">
+<link rel="stylesheet" href="styles.css?v=20261202-1">
 </head>
 <body>
 <canvas id="bg" class="bg" aria-hidden="true"></canvas>
@@ -32,7 +32,7 @@
     <nav class="nav" aria-label="Разделы">
       <button type="button" data-nav="home" class="active">Старт</button>
       <button type="button" data-nav="build">Строение</button>
-      <button type="button" data-nav="forms">Формы</button>
+      <button type="button" data-nav="match">Соответствия</button>
       <button type="button" data-nav="role">Роль</button>
       <button type="button" data-nav="quiz">Викторина</button>
     </nav>
@@ -55,7 +55,7 @@
         <div class="hero-copy">
           <div class="eyebrow"><span></span>§ 7 · Биология · 6 класс</div>
           <h1>Невидимый<br><span class="grad">мир бактерий</span></h1>
-          <p class="lead">Они живут в капле воды и в почве, помогают готовить сыр, а иногда и вредят. Собери бактерию, определи её форму, разберись в роли и проверь себя в викторине.</p>
+          <p class="lead">Они живут в капле воды и в почве, помогают готовить сыр, а иногда и вредят. Собери бактерию, соедини её с ролью, разберись в группах и проверь себя в викторине.</p>
           <div class="hero-actions">
             <button class="btn btn-primary btn-lg" type="button" data-start="build">Начать игру
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -82,7 +82,7 @@
         <div class="route-head"><span class="mini-label">Маршрут</span><h2>Четыре станции и финал</h2></div>
         <div class="route-grid">
           <button class="route-card" type="button" data-start="build"><img src="assets/ecoli.jpg" alt=""><span><i>01 · станция</i><b>Строение</b><small>Собери клетку из шести подписей</small></span></button>
-          <button class="route-card" type="button" data-start="forms"><img src="assets/cocci-chain.svg" alt=""><span><i>02 · станция</i><b>Формы</b><small>Шаровидные, палочковидные, спираль</small></span></button>
+          <button class="route-card" type="button" data-start="match"><img src="assets/kefir.jpg" alt=""><span><i>02 · станция</i><b>Бактерия — роль</b><small>Соедини бактерию с её ролью</small></span></button>
           <button class="route-card" type="button" data-start="role"><img src="assets/yogurt.jpg" alt=""><span><i>03 · станция</i><b>Роль</b><small>Санитары, помощники, вредители</small></span></button>
           <button class="route-card" type="button" data-start="quiz"><img src="assets/agar.jpg" alt=""><span><i>04 · финал</i><b>Викторина</b><small>9 вопросов по всему параграфу</small></span></button>
         </div>
@@ -113,17 +113,10 @@
                   <linearGradient id="cyto" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#bfdbfe"/></linearGradient>
                   <filter id="glowCell" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
                 </defs>
-                <g class="leaders" fill="none" stroke="rgba(47,107,255,.28)" stroke-width="1.6" stroke-dasharray="4 7">
-                  <path data-lead="capsule" d="M300 125 L180 70"/>
-                  <path data-lead="wall" d="M300 141 L180 180"/>
-                  <path data-lead="membrane" d="M300 154 L180 290"/>
-                  <path data-lead="cytoplasm" d="M570 205 L720 90"/>
-                  <path data-lead="flagellum" d="M770 230 L720 340"/>
-                </g>
-                <g class="flagellum-art" data-part="flagellum">
+                <g class="bacterium">
+                  <g class="flagellum-art" data-part="flagellum">
                   <path d="M660 230 C700 230 700 186 740 186 C780 186 780 274 820 274" fill="none" stroke="#2f6bff" stroke-width="6" stroke-linecap="round" filter="url(#glowCell)"/>
                 </g>
-                <g class="bacterium">
                   <rect x="215" y="125" width="450" height="210" rx="105" fill="rgba(47,107,255,.07)" stroke="#00a5a5" stroke-width="2" stroke-dasharray="10 8" data-part="capsule"/>
                   <rect x="230" y="141" width="420" height="178" rx="89" fill="rgba(47,107,255,.10)" stroke="#2f6bff" stroke-width="5" data-part="wall"/>
                   <rect x="243" y="154" width="394" height="152" rx="76" fill="url(#cyto)" stroke="rgba(47,107,255,.55)" stroke-width="2" data-part="membrane"/>
@@ -133,14 +126,8 @@
                   <path d="M330 230 C355 195 385 265 415 225 S475 270 505 228 S560 262 585 230" fill="none" stroke="#f5a524" stroke-width="6" stroke-linecap="round" data-part="chromosome"/>
                   <ellipse cx="430" cy="230" rx="205" ry="82" fill="transparent" data-part="cytoplasm"/>
                 </g>
-                <g style="fill:none;stroke:#f5a524;stroke-width:2.6;stroke-dasharray:5 5">
-                  <path data-lead="chromosome" d="M505 228 L735 210"/>
-                </g>
-                <rect x="735" y="183" width="110" height="54" rx="12" fill="rgba(255,255,255,.92)" stroke="#f5a524" stroke-width="1.8" stroke-dasharray="5 5"/>
-                <text x="790" y="216" text-anchor="middle" font-size="22" font-family="Arial" fill="#f5a524">+</text>
-                <circle cx="300" cy="125" r="4" fill="#00a5a5"/><circle cx="300" cy="141" r="4" fill="#2f6bff"/><circle cx="300" cy="154" r="4" fill="#2f6bff"/>
-                <circle cx="570" cy="205" r="4" fill="#f5a524"/><circle cx="505" cy="228" r="5" fill="#f5a524"/><circle cx="770" cy="230" r="4" fill="#2f6bff"/>
               </svg>
+              <svg class="cell-links" id="cellLinks" aria-hidden="true"></svg>
               <div class="zones" id="zones"></div>
             </div>
             <div class="caption" id="buildCaption">Выбери подпись справа и нажми на нужную метку.</div>
@@ -157,35 +144,29 @@
       </div>
     </section>
 
-    <!-- ФОРМЫ -->
-    <section class="view station-view" id="view-forms" data-view="forms" aria-label="Формы бактерий">
+    <!-- СООТВЕТСТВИЯ -->
+    <section class="view station-view" id="view-match" data-view="match" aria-label="Бактерия и роль">
       <div class="wrap">
         <div class="station-head">
           <div>
-            <div class="badge"><span>02</span>Станция · Формы</div>
-            <h2>Кто здесь живёт?</h2>
-            <p>«Бактерия» по-гречески — «палочка», но формы бывают разными. Рассмотри четыре наглядных изображения и определи форму.</p>
+            <div class="badge"><span>02</span>Станция · Соответствия</div>
+            <h2>Бактерия — роль</h2>
+            <p>Соедини бактерию слева с её ролью справа. Нажми на бактерию, затем на подходящую роль.</p>
           </div>
-          <div class="score-box"><span>Определено</span><b id="formScore">0 / 4</b></div>
+          <div class="actions">
+            <button class="btn btn-ghost btn-sm" id="matchReset" type="button">Сбросить</button>
+            <button class="btn btn-primary btn-sm" id="matchCheck" type="button">Проверить</button>
+          </div>
         </div>
-        <div class="gallery" id="formGallery"></div>
-        <div class="form-lab">
-          <div class="card form-card">
-            <div class="form-head"><span class="mini-label"><i></i>Определи форму</span><span class="count" id="formRound">1 / 4</span></div>
-            <figure class="form-photo"><img id="formImg" src="assets/cocci-chain.svg" alt="Изображение бактерии"><span id="formBadge">?</span></figure>
-            <h3 id="formQuestion">Какая форма у этой бактерии?</h3>
-            <div class="options compact" id="formOptions"></div>
-            <div class="explain" id="formExplain" hidden></div>
-            <div class="actions end"><button class="btn btn-primary" id="formNext" type="button" disabled>Дальше</button></div>
+
+        <div class="card match-card">
+          <div class="side-head"><span class="mini-label">Соедини пары</span><span class="count" id="matchCount">0 / 4</span></div>
+          <div class="match-board" id="matchBoard">
+            <div class="match-col" id="matchLeft"></div>
+            <svg class="match-lines" id="matchLines" aria-hidden="true"></svg>
+            <div class="match-col" id="matchRight"></div>
           </div>
-          <div class="card form-notes">
-            <h3>Памятка</h3>
-            <div class="note-row"><img src="assets/cocci-chain.svg" alt=""><span><b>Шаровидные</b><small>шарики: цепочкой или гроздью</small></span></div>
-            <div class="note-row"><img src="assets/ecoli.jpg" alt=""><span><b>Прямые палочковидные</b><small>прямые палочки</small></span></div>
-            <div class="note-row"><img src="assets/curved-rod.svg" alt=""><span><b>Изогнутые палочковидные</b><small>дуга или запятая</small></span></div>
-            <div class="note-row"><img src="assets/spirilla.svg" alt=""><span><b>Закрученные в спираль</b><small>спиральные палочки</small></span></div>
-            <p class="note-tip">Некоторые бактерии передвигаются с помощью жгутиков.</p>
-          </div>
+          <div class="feedback" id="matchFeedback" hidden></div>
         </div>
       </div>
     </section>
@@ -279,7 +260,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
 
-<script src="assets/credits.js?v=20261201-10"></script>
-<script src="app.js?v=20261201-11"></script>
+<script src="assets/credits.js?v=20261202-1"></script>
+<script src="app.js?v=20261202-1"></script>
 </body>
 </html>
