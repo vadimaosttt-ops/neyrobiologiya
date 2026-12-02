@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Бактерия, закрученная в спираль">
+  <rect width="320" height="200" rx="18" fill="#eaf3ff"/>
+  <path d="M35 100 C55 20 100 20 120 100 S180 180 200 100 S260 20 285 100" fill="none" stroke="#0b3d91" stroke-width="36" stroke-linecap="round"/>
+  <path d="M35 100 C55 20 100 20 120 100 S180 180 200 100 S260 20 285 100" fill="none" stroke="#2f6bff" stroke-width="28" stroke-linecap="round"/>
+</svg>
